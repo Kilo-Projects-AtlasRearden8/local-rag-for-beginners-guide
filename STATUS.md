@@ -7,7 +7,7 @@ A beginner manual plus a tiny local-first tool for authors and researchers who w
 Built in `/workspace/kilo-lab/local-rag-for-beginners-guide`:
 
 * `idea.md` — problem statement, audience, alternatives, verdict (VERDICT: BUILD)
-* `README.md` — overview plus a Usage section with copy-paste commands; credits Asdale Dynamics, LLC
+* `README.md` — overview plus a Usage section with copy-paste commands; rewritten in a warm, plain-English beginner voice; credits Asdale Dynamics, LLC
 * `LICENSE` — MIT License, copyright line `Copyright (c) 2026 Asdale Dynamics, LLC`
 * `pyproject.toml`, `requirements.txt` — packaging; standard library only at runtime (urllib for Ollama); optional `pypdf` for PDFs
 * `local_rag/` — Python package:
@@ -35,6 +35,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 # (Windows: .venv\Scripts\Activate.ps1)
+# optional PDF support: pip install ".[pdf]"
 
 # 3. Ask a question across your documents
 python -m local_rag.query --folder ~/my_documents \
@@ -54,9 +55,10 @@ Read the manual: open `site/index.html` in a browser, or read `docs/`.
 
 * `python3 -m pytest tests/` — 25 passed, 0 failed (fully offline; no Ollama or network required)
 * `python3 -m py_compile local_rag/*.py tests/*.py` — all files compile
-* CLI smoke test — against a temporary folder with two sample files, the tool located relevant chunks, printed source citations (`chapter_3_draft.md (#1)`, `chapter_3_draft.md (#2)`), and exited with a clear message when Ollama was not running
+* CLI smoke test — against a temporary folder with two sample files, the tool located relevant chunks, printed source citations (`chapter_3_draft.md (#1)`, `chapter_3_draft.md (#2)`), and exited with a clear message when Ollama was not running (exit code 1)
 * Local link check — every internal `href` in `site/*.html` resolves to an existing file; `style.css` present
 * Docs word count — 3068 words across 4 docs (requirement: 3+ docs, 3000+ words)
+* Quality-gate scan — no stubs, TODOs, placeholders, secrets, API keys, or personal data in repo files; no `.github/workflows` directory
 
 ## Known gaps
 

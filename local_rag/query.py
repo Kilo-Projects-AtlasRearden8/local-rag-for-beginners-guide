@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import urllib.error
@@ -104,7 +105,7 @@ def ask_ollama(question: str, chunks: list[Chunk], *,
 
 
 def main(argv: Optional[list[str]] = None) -> int:
-    parser = __import__("argparse").ArgumentParser(
+    parser = argparse.ArgumentParser(
         prog="python -m local_rag.query",
         description="Ask a question across your local documents using Ollama.",
     )
