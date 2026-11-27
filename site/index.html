@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local RAG for Beginners Guide — Asdale Dynamics, LLC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <p class="site-title">Local RAG for Beginners Guide</p>
+    <p class="site-sub">Query your own documents with local AI (Ollama) — no cloud upload. Written by Dylan Asdale for Asdale Dynamics, LLC.</p>
+  </div>
+</header>
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="setup.html">1. Set Up Local AI</a></li>
+    <li><a href="query.html">2. Query Your Documents</a></li>
+    <li><a href="worksheet.html">3. Printable Worksheet</a></li>
+    <li><a href="privacy.html">4. Privacy and Safety</a></li>
+  </ul>
+</nav>
+<main>
+<article>
+<h1>Welcome</h1>
+<p>This guide shows you how to ask questions across your own folders of text, Markdown, and PDF files using Ollama, which runs large language models entirely on your own computer. Nothing leaves your machine. No account, no cloud upload, no credit card.</p>
+<p>It is written for beginners — authors, researchers, and anyone who keeps notes in files and wants to search them by meaning instead of by memory.</p>
+<h2>What is included</h2>
+<ul>
+<li><strong><a href="setup.html">1. Set Up Local AI on Your Computer</a></strong> — install Ollama, pull a model, install the query tool, and gather your documents.</li>
+<li><strong><a href="query.html">2. Query Your Documents</a></strong> — run questions, read answers with source citations, and troubleshoot common problems.</li>
+<li><strong><a href="worksheet.html">3. Printable Worksheet</a></strong> — a printable planning sheet to track your folders, questions, and answers.</li>
+<li><strong><a href="privacy.html">4. Privacy and Safety</a></strong> — what stays on your computer, what the tool does not do, and healthcare-writing cautions.</li>
+</ul>
+<h2>Quick start (copy-paste commands)</h2>
+<pre><code># 1. Install Ollama from https://ollama.com, then:
+ollama serve
+ollama pull llama3.2:3b
+
+# 2. Install the query tool
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# 3. Ask a question across your documents
+python -m local_rag.query --folder ~/my_documents \
+  --question "which chapter cites the CDC hand-hygiene study?" \
+  --model llama3.2:3b
+</code></pre>
+<p>Read the full steps in <a href="setup.html">Set Up Local AI on Your Computer</a>.</p>
+<h2>About</h2>
+<p>Written by Dylan Asdale, a registered nurse turned AI author and founder of Asdale Dynamics, LLC (Indiana, formed October 2026). Asdale Dynamics publishes beginner-friendly AI education, books, and practical tools.</p>
+<p>Copyright (c) 2026 Asdale Dynamics, LLC. Licensed under the MIT License.</p>
+</article>
+</main>
+<footer>
+  <p><span class="credit">Credit:</span> Asdale Dynamics, LLC &middot; Beginner-friendly AI education, books, and guides</p>
+</footer>
+</body>
+</html>

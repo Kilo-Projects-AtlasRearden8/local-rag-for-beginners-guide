@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Set Up Local AI — Local RAG for Beginners Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <p class="site-title">Local RAG for Beginners Guide</p>
+    <p class="site-sub">Step 1 of 4: Set up Ollama and the query tool on your own computer.</p>
+  </div>
+</header>
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="setup.html">1. Set Up Local AI</a></li>
+    <li><a href="query.html">2. Query Your Documents</a></li>
+    <li><a href="worksheet.html">3. Printable Worksheet</a></li>
+    <li><a href="privacy.html">4. Privacy and Safety</a></li>
+  </ul>
+</nav>
+<main>
+<article>
+<h1>1. Set Up Local AI on Your Computer</h1>
+<p>This guide shows you how to ask questions across your own documents using Ollama, a free program that runs AI models entirely on your own computer. Nothing is uploaded to the cloud, you do not need an account, and you do not need to be a programmer.</p>
+<p>Written by Dylan Asdale for Asdale Dynamics, LLC.</p>
+<h2>What you need</h2>
+<ul>
+<li>A Windows or Mac computer (Linux works too)</li>
+<li>An internet connection only for the initial download</li>
+<li>About 2&ndash;4 gigabytes of free disk space for the AI model</li>
+<li>Your own documents: text files (.txt), Markdown files (.md), or PDFs (.pdf)</li>
+</ul>
+<p>You do not need a powerful computer. A model like llama3.2:3b runs well on most laptops made in the last several years.</p>
+<h2>Step 1: Install Ollama</h2>
+<ol>
+<li>Go to <a href="https://ollama.com" target="_blank" rel="noopener">https://ollama.com</a> and download Ollama for your operating system.</li>
+<li>Open the downloaded file and follow the installer prompts.</li>
+<li>Open your terminal (Command Prompt or PowerShell on Windows, Terminal on Mac) and run:</li>
+</ol>
+<pre><code>ollama serve</code></pre>
+<p>Leave that terminal window open while you use the tool. If you close it, Ollama stops.</p>
+<h2>Step 2: Download a model</h2>
+<p>We recommend <code>llama3.2:3b</code> &mdash; small, fast, free, and good at answering questions about your documents:</p>
+<pre><code>ollama pull llama3.2:3b</code></pre>
+<p>This is roughly 2 gigabytes and takes a few minutes. You only need to do it once. See your installed models with <code>ollama list</code>.</p>
+<h2>Step 3: Install the query tool</h2>
+<pre><code># Mac / Linux
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Windows
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt</code></pre>
+<p>To also read PDF files, install the optional helper: <code>pip install ".[pdf]"</code></p>
+<h2>Step 4: Gather your documents</h2>
+<pre><code>mkdir -p ~/my_documents</code></pre>
+<p>Copy your .txt, .md, and .pdf files into that folder. Start with ten to twenty files.</p>
+<h2>Step 5: Test it</h2>
+<pre><code>python -m local_rag.query --folder ~/my_documents \
+  --question "what is this project about?" \
+  --model llama3.2:3b</code></pre>
+<p>If you see an error that Ollama cannot be reached, check that <code>ollama serve</code> is running in another terminal window.</p>
+<p>Next: <a href="query.html">2. Query Your Documents &rarr;</a></p>
+</article>
+</main>
+<footer>
+  <p><span class="credit">Credit:</span> Asdale Dynamics, LLC &middot; Copyright (c) 2026 Asdale Dynamics, LLC</p>
+</footer>
+</body>
+</html>

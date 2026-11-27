@@ -1,0 +1,18 @@
+[project]
+name = "local-rag-for-beginners"
+version = "0.1.0"
+description = "Beginner manual and tiny local-first tool to query your documents with Ollama, no cloud upload."
+requires-python = ">=3.9"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["local_rag"]
